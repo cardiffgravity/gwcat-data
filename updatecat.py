@@ -148,7 +148,7 @@ try:
         gc.addRefs(verbose=verbose)
 
         if skiph5:
-            print('\n\n*****\Skipping getting data from H5\n*****\n\n')
+            print('\n\n*****\nSkipping getting data from H5\n*****\n\n')
         else:
             print('\n\n*****\nUpdating data from H5\n*****\n\n')
             gc.updateH5(verbose=verbose,forceUpdate=forceupdate,forceUpdateData=forceh5,event=event,catalog=catalog)
@@ -238,7 +238,7 @@ try:
 except Exception as e:
     # Create timestamped backup on error
     timestamp = datetime.now().isoformat(timespec='seconds')
-    error_file = os.path.join(dataDir, f'gwosc_gracedb_{timestamp}.json')
+    error_file = os.path.join(dataDir, f'gwosc_gracedb_dump_{timestamp}.json')
     print(f'\n\n*****\nERROR OCCURRED: {e}\n*****\n')
     print(f'Dumping current state to: {error_file}\n')
     try:
